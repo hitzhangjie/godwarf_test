@@ -24,7 +24,7 @@ func main() {
 		os.Exit(1)
 	}
 	prog := os.Args[1]
-	targetFile := "testdata/loop2.go"
+	targetFile := "testdata/demo.go"
 	targetLine := 10
 	if len(os.Args) >= 3 {
 		targetFile = os.Args[2]
