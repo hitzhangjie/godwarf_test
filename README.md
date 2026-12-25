@@ -8,7 +8,7 @@
 - `01-read-dwarf/`：打开 ELF 文件并读取 `dwarf.Data`
 - `02-compile-units/`：遍历编译单元（`DW_TAG_compile_unit`）
 - `03-func-vars/`：读取编译单元中的函数定义（`DW_TAG_subprogram`）与局部变量（`DW_TAG_variable`）
-- `04-line-table/`：读取行号表（`.debug_line`）并根据源文件名和行号查找对应的 PC 地址
+- `04-line-table/`：读取行号表（`.debug_line`），支持 `file:lineno -> PC` 正向查找与 `0xPC -> 函数名 + 源文件:行号` 反向查找
 
 ## 运行方式
 
@@ -24,5 +24,10 @@ GOOS=linux GOARCH=amd64 go build -gcflags="all=-N -l" -o testdata/demo testdata/
 (cd 01-read-dwarf && go run main.go ../testdata/demo)
 (cd 02-compile-units && go run main.go ../testdata/demo)
 (cd 03-func-vars && go run main.go ../testdata/demo)
-(cd 04-line-table && go run main.go ../testdata/demo)
+
+# 正向查找（file:lineno -> PC，并自动对 PC 与 PC+1 做反向查找）
+(cd 04-line-table && go run main.go ../testdata/demo testdata/demo.go:10)
+
+# 反向查找（0xPC -> 所属函数 + 源文件:行号）
+(cd 04-line-table && go run main.go ../testdata/demo 0x4bce32)
 ```
